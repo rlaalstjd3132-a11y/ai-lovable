@@ -50,6 +50,32 @@ src/
    └─ AddTransaction.vue
 ```
 
+## 컴포넌트 구성도 (Mermaid)
+
+```mermaid
+flowchart TD
+  main[main.js<br/>createApp + Pinia + Router] --> app[App.vue<br/>Layout + RouterView]
+
+  app -->| / | dashboard[views/Dashboard.vue]
+  app -->| /transactions | transactions[views/Transactions.vue]
+  app -->| /add | addTx[views/AddTransaction.vue]
+
+  dashboard --> statCard[components/StatCard.vue]
+  dashboard --> googleChart[components/GoogleChart.vue]
+
+  dashboard --> store[Pinia: useTransactionStore<br/>(getters + actions)]
+  transactions --> store
+  addTx --> store
+
+  store --> api[axios instance<br/>src/stores/api.js]
+  api --> server[json-server<br/>(db.json)]
+
+  api -- GET /transactions --> server
+  api -- GET /categories --> server
+  api -- POST /transactions --> server
+  api -- DELETE /transactions/:id --> server
+```
+
 ## API 엔드포인트 (json-server)
 - `GET    /transactions`
 - `POST   /transactions`
